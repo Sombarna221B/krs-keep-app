@@ -1,0 +1,112 @@
+.note-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    position: relative;
+    cursor: default;
+}
+
+.note-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.note-card.pinned {
+    border-left: 3px solid var(--pin-active);
+}
+
+.note-card-header {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.note-card-title-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.note-card-title {
+    font-size: 0.975rem;
+    font-weight: 600;
+    color: var(--text);
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.note-card-date {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 2px;
+}
+
+.pin-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    transition: color 0.2s, transform 0.2s;
+    border-radius: 4px;
+}
+.pin-btn:hover { color: var(--pin-active); transform: rotate(-15deg); }
+.pin-btn.is-pinned { color: var(--pin-active); }
+
+.note-card-content {
+    font-size: 0.855rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    word-break: break-word;
+    flex: 1;
+}
+
+.note-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.note-tag {
+    font-size: 0.7rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 500;
+}
+
+.note-card-footer {
+    margin-top: 4px;
+}
+
+.note-actions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.note-card:hover .note-actions { opacity: 1; }
+
+.action-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    padding: 5px 7px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    transition: all 0.15s;
+}
+.action-btn:hover { border-color: var(--border); background: var(--surface-hover); }
+.edit-btn:hover    { color: var(--primary); }
+.archive-btn:hover { color: var(--warning); }
+.delete-btn:hover  { color: var(--danger); }
